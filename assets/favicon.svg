@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Metricfit">
+<rect width="64" height="64" rx="13" fill="#24473d"/>
+<rect x="13" y="36" width="9" height="16" rx="2" fill="#c7d8cf"/>
+<rect x="27" y="28" width="9" height="24" rx="2" fill="#e2ece7"/>
+<rect x="41" y="18" width="9" height="34" rx="2" fill="#f6f3e9"/>
+<path d="M10 26h44" stroke="#c45c3a" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+</svg>

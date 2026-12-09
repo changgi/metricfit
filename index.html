@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metricfit — 이 지표는 측정되는가</title>
+<meta name="description" content="성과계획서의 지표 표를 붙여넣으면 산식·목표 단위·기준선·방향·측정주기·자료원·구분·중복을 여덟 신호로 견주어, 측정할 수 없는 지표와 빠진 칸을 지표 이름과 함께 짚어 줍니다. 표는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/metricfit/">
+<meta name="theme-color" content="#f4f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metricfit">
+<meta property="og:title" content="이 지표는 측정되는가">
+<meta property="og:description" content="성과지표 여덟 신호 — 산식·단위·기준선·방향·측정주기·자료원·구분·중복. 측정할 수 없는 지표를 이름과 칸으로 짚습니다.">
+<meta property="og:url" content="https://changgi.github.io/metricfit/">
+<meta property="og:image" content="https://changgi.github.io/metricfit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metricfit 화면 — 지표별 결손 표와 측정 가능성 점수">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metricfit — 이 지표는 측정되는가">
+<meta name="twitter:description" content="산식·기준선·주기·자료원이 빠진 지표를 가려냅니다. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/metricfit/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">지표 표 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Metricfit 홈">
+      <span class="brand__mark" aria-hidden="true">MF</span>
+      <span class="brand__name"><b>Metricfit</b><span>성과지표 측정 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">지표</a>
+      <a href="#scorecard">판정</a>
+      <a href="#map">지도</a>
+      <a href="#matrix">결손</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">One plan, eight signals</p>
+      <h1 id="hero-title">이 지표는<br>측정되는가</h1>
+      <p class="lede">성과계획서의 지표 표를 그대로 넣으면 지표마다 여덟 신호 — 산식, 목표 단위, 기준선, 개선 방향, 측정주기, 자료원, 지표 구분, 중복 — 를 견주어 어느 지표를 연말에 채점할 수 없게 되는지 가려냅니다. 빠진 칸은 지표 이름과 함께 짚고, 고칠 순서를 남깁니다. 표는 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-busy" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 지표 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>7</b><span>결손 요소</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 성과계획 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛공단 성과계획</b>
+        <span>11지표 · 7열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">B</span>
+          <span class="specimen__num">81.7</span>
+          <span class="specimen__unit">/ 100<br>결손 14칸</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>산식</li>
+          <li data-on="0"><i></i>목표 단위</li>
+          <li data-on="0"><i></i>기준선</li>
+          <li data-on="0"><i></i>방향</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>지표</th><th>점수</th><th>결손</th></tr></thead>
+          <tbody>
+            <tr><td>업무 개선</td><td>30</td><td>산식·단위·기준선</td></tr>
+            <tr><td>고객 서비스</td><td>65</td><td>산식·기준선</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>측정 가능 <b>2</b></span><span>방향 없음 <b>7</b></span><span>중복 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 지표</p>
+      <h2 id="input-title">지표 표를 그대로 넣으세요</h2>
+      <p class="sec__lede">엑셀에서 지표 표를 복사해 붙여넣으면 탭으로 나뉜 그대로 읽습니다. CSV로 저장해 올려도 됩니다. 필요한 열은 지표명·산식·목표·측정주기·자료원이고, 구분(결과·산출·과정)과 기준값(현재값)은 있으면 함께 판정합니다. 열 이름을 알아보고 순서가 달라도 찾아 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>성과지표</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values"><span>표 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-busy-2" type="button">표본 — 결손이 많은 계획</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 측정 가능한 계획</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">지표 표</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">예: 지표명·산식·목표·측정주기·자료원·구분·기준값 — 산식은 “(이수 인원 ÷ 대상 인원) × 100”처럼 쓰고, 목표는 “85% 이상”처럼 단위와 방향을 함께 적으면 좋습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">어느 지표부터 손볼까</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 보지 못하는 것(지표가 사업 목표와 맞는지, 목표값이 타당한지, 측정 비용이 얼마인지)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>측정 정합 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="sec" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 지도</p>
+      <h2 id="map-title">지표마다 어디가 비었나</h2>
+      <p class="sec__lede">막대 하나가 지표 하나이고, 길이는 그 지표가 여덟 신호에서 얻은 점수입니다. 60점 선을 넘지 못한 지표는 붉게 표시합니다. 아래 표는 일곱 결손 요소를 지표마다 견줍니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>지표별 점수</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="indicator-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>측정 가능</li>
+        <li data-k="watch"><i></i>손볼 곳 있음</li>
+        <li data-k="tight"><i></i>채점 불가</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-indicators">0</b><span>지표</span></li>
+        <li><b id="k-complete">—</b><span>측정 가능</span></li>
+        <li><b id="k-gaps">—</b><span>빠진 칸</span></li>
+        <li><b id="k-dup">—</b><span>중복 지표</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="matrix" class="sec sec--alt" aria-labelledby="matrix-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 결손</p>
+      <h2 id="matrix-title">채울 칸을 지표마다 견주기</h2>
+      <p class="sec__lede">산식·단위·기준선·방향·주기·자료원·구분 일곱 칸입니다. 채운 칸은 표시하고, 빈 칸은 그 지표가 연말에 채점되지 못하는 이유가 됩니다. 마지막 중복 열은 같은 이름·산식이 겹치는지를 따로 보여 줍니다.</p>
+    </div>
+    <div class="panel">
+      <div class="panel__head"><h3>결손 표</h3><span class="panel__note" id="matrix-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="matrix-table">
+          <thead><tr><th>지표</th><th>산식</th><th>단위</th><th>기준선</th><th>방향</th><th>주기</th><th>자료원</th><th>구분</th><th>중복</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="matrix-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 할 일</p>
+      <h2 id="fixes-title">이번에 고칠 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 표를 다시 넣어 점수와 결손 칸이 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">지표마다 그 숫자가 나온 조건(지표 수·규칙 버전)을 함께 적습니다. 이 보고서는 목표값을 바꾸지 않고, 고칠 칸과 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>산식은 셈이 되어야 한다</h3>
+        <p>산식이 비었거나 “업무 개선”, “역량 강화”처럼 셈 없이 뜻만 있는 말이면 측정 불가로 봅니다. 분자와 분모, 또는 세는 단위(건·명·시간)가 있어야 연말에 같은 방식으로 다시 셀 수 있습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>목표에는 단위·방향·기준선이 붙는다</h3>
+        <p>“85% 이상”처럼 단위와 방향이 함께 있어야 하고, “90%”처럼 숫자만 있으면 방향을 알 수 없어 지적합니다. 기준선(현재값)이 없으면 개선폭을 말할 수 없고, 측정주기와 자료원이 비면 연말에 누가 어떤 자료로 채점하는지 정해지지 않은 것입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>표는 남지 않는다</h3>
+        <p>붙여넣은 표는 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관의 가상 성과계획입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 지표의 칸만 봅니다. 그 지표가 사업 목표와 맞는지, 목표값이 달성 가능한지, 측정에 드는 비용이 적절한지는 판정하지 못합니다. 채점 기준과 목표값은 담당 부서와 성과관리 부서가 함께 정할 몫입니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Metricfit</strong>
+        <p>성과계획서의 지표 표에서 산식·단위·기준선·방향·주기·자료원·구분·중복을 여덟 신호로 견주어, 연말에 채점할 수 없는 지표와 빠진 칸을 짚는 정적 페이지입니다. 표를 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/metricfit">GitHub 저장소</a>
+        <a href="https://github.com/changgi/metricfit/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/metricfit/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 지표 표를 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

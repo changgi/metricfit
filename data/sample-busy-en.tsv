@@ -1,0 +1,12 @@
+Indicator	Formula	Target	Cadence	Source	Type	Baseline
+Training completion rate	(trained staff ÷ target staff) × 100	85% or more	Half-yearly	Training system	Outcome	78%
+Training satisfaction	Average survey score	4.5 points	Yearly	Survey results	Outcome	4.2 points
+Records filed	Records filed	1,200 cases	Monthly	Records system	Output	
+Disclosure handled rate	(handled cases ÷ received cases) × 100	95%	Quarterly	Disclosure system	Outcome	91%
+Staff training hours	Total hours ÷ staff	20 hours or more	Yearly	Training system	Outcome	16 hours
+Service improvement	Service improvement	improved	As needed	Internal		-
+Complaint satisfaction	Satisfied replies ÷ all replies × 100	90%	Quarterly	Complaint system	Outcome	87%
+Records filed	Records reviewed	900 cases	Monthly	Records system	Output	800 cases
+Preservation rate	(preserved items ÷ all items) × 100	99.9%	Yearly	Records system	Outcome	99.9%
+Customer service	Customer satisfaction improvement	10% up	Half-yearly	Survey results	Process	-
+Budget execution rate	(spent ÷ budget) × 100	95%	Monthly	Budget system	Outcome	88%

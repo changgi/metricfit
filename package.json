@@ -1,0 +1,16 @@
+{
+  "name": "metricfit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Metricfit — 성과계획서의 지표 표에서 산식·단위·기준선·방향·주기·자료원·구분·중복을 여덟 신호로 판정하는 정적 페이지 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

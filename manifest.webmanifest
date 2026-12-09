@@ -1,0 +1,22 @@
+{
+  "name": "Metricfit — 성과지표 측정 판정",
+  "short_name": "Metricfit",
+  "description": "성과계획서의 지표 표에서 산식·단위·기준선·방향·주기·자료원·구분·중복을 여덟 신호로 판정합니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f2e9",
+  "theme_color": "#24473d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
